@@ -1,0 +1,391 @@
+:root {
+  --bg-page-top: #f8fafc;
+  --bg-page-bottom: #e9eff5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-soft: #dbe3ec;
+
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Gradasi Utama (Harmonious Navy & Warm Solar Amber) */
+  --grad-navy: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --grad-solar: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --grad-solar-hover: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+
+  /* Warna Status Terkendali (Kontras Tinggi, Tidak Tabrakan) */
+  --c-repair: #dc2626;
+  --c-inspect: #d97706;
+  --c-clean: #0284c7;
+  --c-monitor: #059669;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page-bottom) 100%);
+  color: var(--text-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Memperbesar teks Bootstrap .small agar tidak terlalu kecil di proyektor */
+.small, small {
+  font-size: 0.92rem !important;
+}
+
+/* ==================== LAYOUT & SIDEBAR ==================== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 295px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-right: 1px solid var(--border-soft);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  z-index: 1030;
+}
+
+.brand-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--grad-solar);
+  color: #0f172a;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+.nav-section-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: var(--text-muted);
+  padding-left: 10px;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+}
+
+.side-link:hover {
+  background: #edf2f7;
+  color: var(--text-main);
+}
+
+.side-link.active {
+  background: var(--grad-navy);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+.side-link.active i {
+  color: #fbbf24;
+}
+
+.upload-box {
+  background: #f8fafc;
+  border: 1.5px dashed #94a3b8;
+}
+
+.btn-solar {
+  background: var(--grad-solar);
+  color: #0f172a;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-solar:hover {
+  background: var(--grad-solar-hover);
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.topbar h5 {
+  font-size: 1.3rem;
+  letter-spacing: -0.3px;
+}
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-monitor);
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.55);
+}
+
+/* ==================== CARDS & KPI ==================== */
+.white-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.white-card h5,
+.white-card h6 {
+  font-size: 1.12rem;
+}
+
+.kpi-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid #1e293b;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.kpi-repair { border-top-color: var(--c-repair); }
+.kpi-inspect { border-top-color: var(--c-inspect); }
+.kpi-clean { border-top-color: var(--c-clean); }
+.kpi-monitor { border-top-color: var(--c-monitor); }
+
+.kpi-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.kpi-val {
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 6px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==================== 4D VIEWPORT ==================== */
+.time-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.viewport-4d {
+  min-height: 460px;
+  background: #dbeafe;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.viewport-4d:active {
+  cursor: grabbing;
+}
+
+.tooltip-4d {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  z-index: 20;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.legend-4d {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-soft);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot-Repair { background: var(--c-repair); }
+.dot-Inspect { background: var(--c-inspect); }
+.dot-Clean { background: var(--c-clean); }
+
+/* ==================== SIMULASI & SLIDER ==================== */
+.slider-card-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slider-card-light:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+}
+
+.form-range::-webkit-slider-thumb {
+  background: #0f172a;
+}
+
+.manual-list-box {
+  max-height: 270px;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  padding: 10px;
+}
+
+.manual-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.manual-row:last-child { margin-bottom: 0; }
+
+/* ==================== STATUS PILLS & PROGRESS ==================== */
+.status-pill {
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.pill-Repair  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+.pill-Inspect { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.pill-Clean   { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.pill-Monitor { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
+
+.progress {
+  background-color: #e2e8f0;
+  border-radius: 999px;
+}
+.progress-bar.bg-warning {
+  background: var(--grad-solar) !important;
+}
+
+/* ==================== FORMULA & MODAL ==================== */
+.formula-box {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.95rem;
+  background: var(--grad-navy);
+  color: #fde68a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.info-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ==================== TABEL PRIORITAS ==================== */
+#tabelHasil {
+  font-size: 0.98rem;
+}
+
+#tabelHasil th {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 12px 14px;
+}
+
+#tabelHasil td {
+  padding: 11px 14px;
+}
+
+tr.row-klik {
+  cursor: pointer;
+}
+
+tr.row-aktif > td {
+  background-color: #fef3c7 !important;
+}
+
+/* ==================== RESPONSIF MOBILE ==================== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 12px 0 32px rgba(15, 23, 42, 0.25);
+  }
+}
